@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> <!-- Fixed misplaced <link> tag -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Summary Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            min-height: 100vh;
+            background-color: #f4f7f9;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #2d3e50;
+            padding: 20px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .user-info {
+            text-align: center;
+        }
+
+        .user-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .user-wrapper img {
+            width: 1.5em;
+            height: 1.5em;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        nav ul,
+        .categories ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li,
+        .categories ul li {
+            padding: 10px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li:hover,
+        .categories ul li:hover {
+            background-color: #3e5063;
+        }
+
+        .categories h3 {
+            color: #b0bec5;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header .open-btn {
+            background-color: #00bcd4;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        header .open-btn:hover {
+            background-color: #008c9e;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .stats .stat {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .stats .stat:last-child {
+            margin-right: 0;
+        }
+
+        .stats .stat p:first-child {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .graph {
+            margin-top: 20px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 20px;
+            height: auto;
+            text-align: center;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .job-description h2 {
+            margin-bottom: 10px;
+        }
+
+        .job-description p {
+            margin-bottom: 5px;
+        }
+
+        .job-links {
+            margin-top: 20px;
+        }
+
+        .job-links button {
+            background-color: #00bcd4;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .job-links button:hover {
+            background-color: #008c9e;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="user-info">
+            <div class="user-wrapper">
+                <img src="img/admin.jpg" alt="User">
+                <p>John Doe</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <ul>
+                <li>Home</li>
+                <li>Jobs</li>
+                <li>Resumes</li>
+                <li>Tasks</li>
+                <li>Calendar</li>
+            </ul>
+        </nav>
+
+        <!-- Categories -->
+        <div class="categories">
+            <h3>Categories</h3>
+            <ul>
+                <li>Administratives</li>
+                <li>Design</li>
+                <li>Executive</li>
+                <li>Human Resource</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header>
+            <h1>Customer Service Representative</h1>
+            <p>Trassaco</p>
+            <button class="open-btn">Open</button>
+        </header>
+
+        <section class="stats">
+            <div class="stat">
+                <p>3,154</p>
+                <p>Applicants</p>
+            </div>
+
+            <div class="stat">
+                <p>1,546</p>
+                <p>Interviews</p>
+            </div>
+
+            <div class="stat">
+                <p>912</p>
+                <p>Forwards</p>
+            </div>
+        </section>
+
+        <section>
+            <p>Applicants/Day</p>
+            <canvas id="applicantsChart" width="400" height="200"></canvas>
+        </section>
+
+        <section class="job-description">
+            <h2>Job Description</h2>
+            <p><strong>Position Title:</strong> Customer Service Representative</p>
+            <p><strong>Location:</strong> San Francisco, CA</p>
+            <p><strong>Employment Type:</strong> Full-time</p>
+            <p><strong>Experience:</strong> Mid-level</p>
+            <p><strong>Status:</strong> Open</p>
+            <p><strong>Approved Salary:</strong> $58,000</p>
+            <p><strong>Hiring Lead:</strong> Tom Tizzy</p>
+            <p><strong>Description:</strong> The Customer Service Representative is responsible for interacting with and providing quality assistance to all radical customers, responsible for keeping up-to-date on the various products shizzle; helping the bidness reduce customer service wait times while doing backhand spring and eating a ham sandwich.</p>
+        </section>
+
+        <section class="job-links">
+            <button>Post to Facebook</button>
+            <button>Tweet this Job</button>
+            <button>Post to LinkedIn</button>
+        </section>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('applicantsChart').getContext('2d');
+        const applicantsChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Number of Applicants',
+                    data: [320, 400, 250, 500, 380, 450, 300],
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(54, 162, 235, 0.2)',
+                        'rgba(255, 206, 86, 0.2)',
+                        'rgba(75, 192, 192, 0.2)',
+                        'rgba(153, 102, 255, 0.2)',
+                        'rgba(255, 159, 64, 0.2)',
+                        'rgba(54, 162, 235, 0.2)',
+                    ],
+                    borderColor: [
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(54, 162, 235, 1)',
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

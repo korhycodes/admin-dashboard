@@ -1,0 +1,10 @@
+# Enforce LF line endings across all text files
+* text=auto eol=lf
+
+# Treat these file types as binary (no line ending conversions)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
